@@ -22,9 +22,9 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 NEWS_JSON = CONTENT / "news.json"
 
-SITE = "https://ecofreenet.github.io"  # 도메인 연결하면 https://ecofreenet.com 으로
-# 도메인 연결 전까지 임시 주소가 검색에 잡히지 않게 한다. 연결하면 False 로 바꾸고 다시 빌드한다
-NOINDEX = True
+SITE = "https://ecofreenet.com"  # 2026-12-07 도메인 연결 (그 전에는 https://ecofreenet.github.io)
+# True 면 모든 페이지에 검색 차단(noindex)을 넣는다 — 도메인 연결 전 임시 주소용
+NOINDEX = False
 MAIL = "ojkim@ecofreenet.com"
 TEL = "070-4127-7006"
 TEL_HREF = "tel:" + TEL.replace("-", "")
