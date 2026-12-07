@@ -29,9 +29,11 @@ MAIL = "ojkim@ecofreenet.com"
 TEL = "070-4127-7006"
 TEL_HREF = "tel:" + TEL.replace("-", "")
 
-# 문의 폼 — Web3Forms 키(받을 메일 주소로 발급, 공개해도 되는 값). 비어 있으면 방문자의 메일 프로그램을 연다.
+# 문의 폼 — Web3Forms 키(공개해도 되는 값). 비어 있으면 방문자의 메일 프로그램을 연다.
 # 키를 넣으면 문의 폼 동작과 개인정보처리방침(처리 위탁 표)이 함께 바뀐다
-FORM_KEY = ""
+FORM_KEY = "901b5b3e-873a-4c3c-93c4-72f52d3888a8"  # 2026-12-07 ojkim@ecofreenet.com 계정 'Ecofreenet Contact'
+# Web3Forms 계정에 제출 기록이 남는 기간 — 대시보드 폼 Settings → Advanced Options → Data retention policy 와 같게 둔다
+FORM_RETENTION = "30일"
 REQUIRED = "회사명, 담당자 이름, 연락처, 문의 내용"
 OPTIONAL = "사업자등록번호, 이메일, 관심 분야, 예산"
 RETENTION = "1년"
@@ -304,7 +306,7 @@ def contact_page(items: list[dict]) -> str:
 
 def privacy_page() -> str:
     form_row = ('    <tr><td>Web3Forms (Web3Creative)</td><td>문의 양식 내용을 회사 메일로 전달</td><td>인도(운영사) · 미국(서버)</td>'
-                '<td>양식에 적은 내용 전부. 업체 안내에 따르면 내용은 저장하지 않고 메일로 넘기며 서버 기록은 2개월마다 지웁니다.</td></tr>\n') if FORM_KEY else ""
+                f'<td>양식에 적은 내용 전부. 회사 메일로 보낸 뒤 Web3Forms 계정에도 기록이 남으며 {FORM_RETENTION}이 지나면 자동으로 지워집니다.</td></tr>\n') if FORM_KEY else ""
     form_note = ("문의 양식에 적은 내용은 Web3Forms를 거쳐 회사 메일로 전달됩니다." if FORM_KEY
                  else "문의 양식은 적은 내용을 담아 방문자의 메일 프로그램을 열고, 메일은 방문자가 직접 보냅니다.")
     body = phero('<a href="./">홈</a> › 개인정보처리방침', "개인정보처리방침",
