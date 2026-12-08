@@ -6,6 +6,7 @@
 - solutions/<slug>.html : 분야마다 한 장 (원고 content/solutions/*.md)
 - contact.html          : 문의 폼 (관심 분야 목록이 원고 순서를 따른다. 보내는 동작은 assets/form.js)
 - privacy.html          : 개인정보처리방침 (본문 content/privacy.html)
+- robots.txt · sitemap.xml : 검색엔진 안내 (NOINDEX 면 전체 차단, 사이트맵 없음)
 
 연락처·주소·검색 노출·폼 메일 서비스는 아래 값 한 곳에서 바꾼다.
 제품명·업체명은 쓰지 않는다 (거래 업체 관계 때문에 분야만 안내한다) — BANNED 에 걸리면 빌드가 멈춘다.
@@ -151,12 +152,18 @@ MARK = """<!-- 로고 심볼(물결 띠 3줄 + 초록 반원)을 크게 키운 �
 """
 
 
+def page_url(path: str) -> str:
+    """사이트 안 경로(index.html, solutions/dlp.html …)의 공개 주소 — canonical·og:url·sitemap 이 같이 쓴다"""
+    return f"{SITE}/" + ("" if path == "index.html" else path)
+
+
 def page(path: str, title: str, desc: str, body: str) -> str:
     """사이트 안 경로(path, 예: solutions/dlp.html)에 놓일 문서 한 장 — 머리·상단·장식·본문·꼬리"""
     r = "../" * path.count("/")
     home = "" if path == "index.html" else (r or "./")  # 메뉴의 #구역은 첫 페이지에 있다
-    robots = '<meta name="robots" content="noindex">\n' if NOINDEX else ""
-    url = f"{SITE}/" + ("" if path == "index.html" else path)
+    url = page_url(path)
+    # 임시 주소면 검색 차단, 도메인이면 대표 주소(canonical)를 알려 옛 주소·github.io 주소와 겹치지 않게 한다
+    robots = '<meta name="robots" content="noindex">\n' if NOINDEX else f'<link rel="canonical" href="{url}">\n'
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -342,6 +349,15 @@ def main() -> None:
     written[ROOT / "index.html"] = index_page(items)
     written[ROOT / "contact.html"] = contact_page(items)
     written[ROOT / "privacy.html"] = privacy_page()
+    if NOINDEX:  # 임시 주소 — 검색 전체 차단, 사이트맵 없음
+        written[ROOT / "robots.txt"] = "User-agent: *\nDisallow: /\n"
+        (ROOT / "sitemap.xml").unlink(missing_ok=True)
+    else:
+        urls = sorted(page_url(p.relative_to(ROOT).as_posix()) for p in written)
+        written[ROOT / "robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"
+        written[ROOT / "sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                         + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     bad = [(p.name, w) for p, t in written.items() for w in BANNED if w.lower() in t.lower()]
     if bad:
         sys.exit("쓰면 안 되는 이름이 들어 있습니다: " + ", ".join(f"{n}:{w}" for n, w in bad))
