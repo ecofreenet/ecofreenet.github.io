@@ -43,7 +43,16 @@ NEWS_SHOW = 6  # 첫 페이지에 보이는 소식 수 (tools/news.py 가 하루
 
 # 쓰면 안 되는 이름 — 원고나 결과물에 섞이면 빌드를 멈춘다 (tools/news.py 도 이 목록으로 기사를 거른다)
 BANNED = ["소만사", "피앤피시큐어", "엠클라우독", "cloudoc", "DBSAFER", "Mail-i", "Privacy-i",
-          "Dell", "PowerProtect", "Cisco", "VMware", "SAP", "벤더"]
+          "Dell", "PowerProtect", "Cisco", "VMware", "SAP", "벤더",
+          # 2026-12-08 취급 솔루션 목록(엑셀)의 제조사·유통사·제품명
+          "넷아이디", "클라우독", "마크애니", "MarkAny", "와이즈허브", "그라디우스", "GRADIUS",
+          "지란지교", "스팸스나이퍼", "SpamSniper", "메일아이", "지니언스", "지니안", "Genian",
+          "웹키퍼", "WebKeeper", "소프트2000", "소프트이천", "안랩", "AhnLab",
+          "이즈파크", "CATIA", "카티아", "다쏘", "Dassault", "세연아이넷", "레노버", "Lenovo", "Hewlett",
+          "트러스트넷", "trussnet", "포티넷", "Fortinet", "포티게이트", "FortiGate", "시스코",
+          "윈스테크넷", "SNIPER", "스나이퍼", "펜타시큐리티", "WAPPLES", "와플",
+          "나인시큐리티", "에이쓰리", "한국기업보안", "유서트", "ucert", "UCLM",
+          "마인드로직", "Mindlogic", "팩트챗", "웨어밸리", "Chakra", "샤크라"]
 
 
 def esc(s: str) -> str:
