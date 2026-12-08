@@ -160,13 +160,18 @@ def page_url(path: str) -> str:
     return f"{SITE}/" + ("" if path == "index.html" else path)
 
 
-def page(path: str, title: str, desc: str, body: str) -> str:
+def page(path: str, title: str, desc: str, body: str, json_ld: dict | None = None) -> str:
     """사이트 안 경로(path, 예: solutions/dlp.html)에 놓일 문서 한 장 — 머리·상단·장식·본문·꼬리"""
     r = "../" * path.count("/")
     home = "" if path == "index.html" else (r or "./")  # 메뉴의 #구역은 첫 페이지에 있다
     url = page_url(path)
     # 임시 주소면 검색 차단, 도메인이면 대표 주소(canonical)를 알려 옛 주소·github.io 주소와 겹치지 않게 한다
     robots = '<meta name="robots" content="noindex">\n' if NOINDEX else f'<link rel="canonical" href="{url}">\n'
+    ld_html = (
+        f'<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>\n'
+        if json_ld
+        else ""
+    )
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -186,7 +191,7 @@ def page(path: str, title: str, desc: str, body: str) -> str:
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+{ld_html}<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="{r}assets/site.css">
 </head>
 <body>
@@ -254,7 +259,32 @@ def solution_page(d: dict, all_items: list[dict]) -> str:
                + "".join(f"<details><summary>{esc(q)}</summary><p>{inline(a)}</p></details>" for q, a in d["faq"])
                + f'</div>\n  <h2 style="font-size:22px;margin-top:72px">다른 취급 분야</h2>\n  <div class="chips">{others}</div>\n</div></section>\n')
     out.append(cta(f"{d['name']}, 예산에 맞춰 제안해 드립니다", contact))
-    return page(f"solutions/{d['slug']}.html", f"{d['name']} | (주)에코프리넷", d["lead"], "".join(out))
+    graph = [
+        {
+            "@type": "Service",
+            "name": d["name"],
+            "description": d["lead"],
+            "url": page_url(f"solutions/{d['slug']}.html"),
+            "provider": {"@type": "Organization", "name": "(주)에코프리넷", "url": f"{SITE}/"},
+        }
+    ]
+    if d["faq"]:
+        graph.append(
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in d["faq"]
+                ],
+            }
+        )
+    return page(
+        f"solutions/{d['slug']}.html",
+        f"{d['name']} | (주)에코프리넷",
+        d["lead"],
+        "".join(out),
+        {"@context": "https://schema.org", "@graph": graph},
+    )
 
 
 def core_cards(items: list[dict]) -> str:
@@ -341,8 +371,32 @@ def index_page(items: list[dict]) -> str:
                 {"n_core": str(sum(d["core"] for d in items)), "n_all": str(len(items)),
                  "core_cards": core_cards(items), "all_cards": all_cards(items), "news": news_section()})
     body += cta("우리 회사 보안, 어디서부터 시작할까요?", "contact.html")
+    org_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "name": "(주)에코프리넷",
+                "url": f"{SITE}/",
+                "logo": f"{SITE}/assets/logo-color.png",
+                "email": MAIL,
+                "telephone": TEL,
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "서울특별시 구로구 디지털로33길 48, 601호 (대륭포스트타워7차)",
+                    "addressCountry": "KR",
+                },
+            },
+            {
+                "@type": "WebSite",
+                "name": "(주)에코프리넷",
+                "url": f"{SITE}/",
+                "inLanguage": "ko-KR",
+            },
+        ],
+    }
     return page("index.html", "(주)에코프리넷 | 정보보안 솔루션 공급 · 구축",
-                "정보유출방지(DLP)·방화벽·스토리지를 중심으로 정보보안 솔루션을 공급하고, 구축부터 운영 지원까지 함께합니다.", body)
+                "정보유출방지(DLP)·방화벽·스토리지를 중심으로 정보보안 솔루션을 공급하고, 구축부터 운영 지원까지 함께합니다.", body, org_ld)
 
 
 def main() -> None:
@@ -361,6 +415,26 @@ def main() -> None:
         written[ROOT / "sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                                          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                          + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+        llms_lines = [
+            "# (주)에코프리넷 (EcoFreeNet)",
+            "",
+            "> 정보유출방지(DLP)·방화벽·스토리지를 중심으로 기업 정보보안 솔루션을 공급하고 구축부터 운영 지원까지 수행합니다.",
+            "",
+            "## 주요 페이지",
+            f"- 홈: {SITE}/",
+            f"- 도입 문의: {SITE}/contact.html",
+            f"- 개인정보처리방침: {SITE}/privacy.html",
+            "",
+            "## 취급 분야",
+            *[f"- {d['name']}: {page_url('solutions/' + d['slug'] + '.html')} — {d['card']}" for d in items],
+            "",
+            "## 연락처",
+            "- 상호: (주)에코프리넷 · 사업자등록번호 135-86-14594",
+            "- 주소: 서울특별시 구로구 디지털로33길 48, 601호 (대륭포스트타워7차)",
+            f"- 전화: {TEL} · 이메일: {MAIL}",
+            "",
+        ]
+        written[ROOT / "llms.txt"] = "\n".join(llms_lines)
     bad = [(p.name, w) for p, t in written.items() for w in BANNED if w.lower() in t.lower()]
     if bad:
         sys.exit("쓰면 안 되는 이름이 들어 있습니다: " + ", ".join(f"{n}:{w}" for n, w in bad))
