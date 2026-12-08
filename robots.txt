@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ecofreenet.com/sitemap.xml
+
+#DaumWebMasterTool:da3855a03d3bd17094b114e321878e599abf49ade2677a4ae28e223eb328321d:1kNYC9tT1d+z9+cZN4i42A==

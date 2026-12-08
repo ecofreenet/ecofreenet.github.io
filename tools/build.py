@@ -40,6 +40,9 @@ OPTIONAL = "사업자등록번호, 이메일, 관심 분야, 예산"
 RETENTION = "1년"
 BUDGETS = ["아직 정하지 않음", "500만 원 미만", "500만 ~ 1,000만 원", "1,000만 ~ 3,000만 원", "3,000만 ~ 5,000만 원", "5,000만 원 이상"]
 
+# 다음 웹마스터 도구 소유 확인 줄 — robots.txt 끝에 붙는다 (2026-12-08 발급, 지우면 다음 등록이 풀린다)
+DAUM_WEBMASTER = "#DaumWebMasterTool:da3855a03d3bd17094b114e321878e599abf49ade2677a4ae28e223eb328321d:1kNYC9tT1d+z9+cZN4i42A=="
+
 NEWS_SHOW = 6  # 첫 페이지에 보이는 소식 수 (tools/news.py 가 하루 최대 2건씩 더한다)
 
 # 쓰면 안 되는 이름 — 원고나 결과물에 섞이면 빌드를 멈춘다 (tools/news.py 도 이 목록으로 기사를 거른다)
@@ -354,7 +357,7 @@ def main() -> None:
         (ROOT / "sitemap.xml").unlink(missing_ok=True)
     else:
         urls = sorted(page_url(p.relative_to(ROOT).as_posix()) for p in written)
-        written[ROOT / "robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"
+        written[ROOT / "robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n\n{DAUM_WEBMASTER}\n"
         written[ROOT / "sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                                          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                          + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
