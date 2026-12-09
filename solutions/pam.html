@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://ecofreenet.com/solutions/pam.html">
+<title>특권 계정 · 서버 접근제어 (PAM) | (주)에코프리넷</title>
+<meta name="description" content="리눅스·윈도 서버와 네트워크 장비의 관리자 계정을 통합 관리하고, 협력업체 외부 접속과 명령어·작업 세션까지 통제하고 기록합니다.">
+<meta name="theme-color" content="#03285a">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="(주)에코프리넷">
+<meta property="og:title" content="특권 계정 · 서버 접근제어 (PAM) | (주)에코프리넷">
+<meta property="og:description" content="리눅스·윈도 서버와 네트워크 장비의 관리자 계정을 통합 관리하고, 협력업체 외부 접속과 명령어·작업 세션까지 통제하고 기록합니다.">
+<meta property="og:url" content="https://ecofreenet.com/solutions/pam.html">
+<meta property="og:image" content="https://ecofreenet.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "특권 계정 · 서버 접근제어 (PAM)", "description": "리눅스·윈도 서버와 네트워크 장비의 관리자 계정을 통합 관리하고, 협력업체 외부 접속과 명령어·작업 세션까지 통제하고 기록합니다.", "url": "https://ecofreenet.com/solutions/pam.html", "provider": {"@type": "Organization", "name": "(주)에코프리넷", "url": "https://ecofreenet.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "DB 접근제어와 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "DB 접근제어는 데이터베이스의 테이블 조회·수정 쿼리와 민감 정보 마스킹에 초점을 두고, PAM은 리눅스·윈도 서버와 네트워크 장비의 관리자 계정·비밀번호·명령어·협력사 접속을 통합 통제합니다. 둘을 따로 두기도 하고 한 플랫폼으로 통합 구성하기도 합니다."}}, {"@type": "Question", "name": "서버마다 에이전트를 다 설치해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "대부분 서버 앞단에 게이트웨이를 두는 방식이라 서버마다 프로그램을 깔지 않아도 적용할 수 있습니다. 네트워크 경로만 정리하면 기존 서버 운영에 미치는 영향이 적습니다."}}, {"@type": "Question", "name": "긴급 장애가 났을 때도 매번 결재를 받아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "평소에는 사전 승인 절차를 따르고, 야간이나 긴급 장애 때는 즉시 접속한 뒤 사후 결재와 알림을 남기는 비상 접속 정책을 함께 설정합니다."}}]}]}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../"><img src="../assets/logo-color.png" alt="에코프리넷" height="34"></a>
+  <nav><a href="../#core">솔루션</a><a href="../#all">취급 분야</a><a href="../#process">도입 절차</a><a href="../contact.html">문의하기</a></nav>
+  <a class="hbtn" href="../contact.html">도입 문의</a>
+</div></header>
+<!-- 로고 심볼(물결 띠 3줄 + 초록 반원)을 크게 키운 장식 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="wv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5fd0ff"/><stop offset="1" stop-color="#1e7be0"/></linearGradient>
+    <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9be86f"/><stop offset="1" stop-color="#3fa823"/></linearGradient>
+    <clipPath id="ball"><circle cx="300" cy="300" r="290"/></clipPath>
+    <symbol id="mark" viewBox="0 0 600 600">
+      <g clip-path="url(#ball)">
+        <path d="M-20 205 Q300 -40 620 205 L620 150 Q300 -95 -20 150Z" fill="url(#wv)"/>
+        <path d="M-20 330 Q300 85 620 330 L620 255 Q300 10 -20 255Z" fill="url(#wv)"/>
+        <path d="M-20 455 Q300 210 620 455 L620 380 Q300 135 -20 380Z" fill="url(#wv)"/>
+        <path d="M40 600 Q300 330 560 600Z" fill="url(#gr)"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<section class="phero">
+  <svg class="waves" aria-hidden="true"><use href="#mark"/></svg>
+  <div class="wrap">
+    <div class="crumb"><a href="../">홈</a> › <a href="../#all">취급 분야</a> › 특권 계정 · 서버 접근제어 (PAM)</div>
+    <span class="tag"><i></i>PAM · Privileged Access Management</span>
+    <h1>특권 계정 · 서버 접근제어 (PAM)</h1>
+    <p class="lead">리눅스·윈도 서버와 네트워크 장비의 관리자 계정을 통합 관리하고, 협력업체 외부 접속과 명령어·작업 세션까지 통제하고 기록합니다.</p>
+    <div class="btns"><a class="btn btn-g" href="../contact.html?item=pam">이 분야 문의하기</a><a class="btn btn-o" href="tel:07041277006">전화 070-4127-7006</a></div>
+  </div>
+</section>
+<section class="s"><div class="wrap">
+  <span class="kicker">CHECK</span>
+  <h2>이런 고민이 있다면</h2>
+  <ul class="pains"><li>여러 리눅스·윈도 서버의 관리자(root·Administrator) 비밀번호를 담당자들이 공유합니다</li><li>외주 개발사나 유지보수 협력업체가 서버에 접속해 무슨 작업을 했는지 기록이 남지 않습니다</li><li>담당자가 퇴사하거나 바뀔 때마다 서버 수십 대의 비밀번호를 일일이 바꾸기 어렵습니다</li><li>보안 점검이나 ISMS-P 심사에서 서버 접속 통제와 작업 이력 증적을 요구합니다</li></ul>
+</div></section>
+<section class="s tint"><div class="wrap">
+  <span class="kicker">WHAT</span>
+  <h2>특권 계정·서버 접근제어(PAM)란</h2>
+  <div class="prose"><p>PAM(특권 계정 관리)은 회사의 핵심 서버와 네트워크 장비, 클라우드 인프라에 들어가는 관리자(특권) 계정과 접속 경로를 한곳에서 통제하는 보안 시스템입니다. 시스템 관리자와 협력업체 인력이 서버에 직접 붙지 않고 PAM 게이트웨이를 거쳐 접속하게 해, 누가 언제 어떤 서버에 들어가 무엇을 실행했는지 모두 기록합니다.</p><p>리눅스(SSH·SFTP)와 윈도(원격 데스크톱·RDP), 네트워크 장비까지 서버 계정을 통합 관리합니다. 공용 관리자 계정의 비밀번호는 시스템이 안전하게 보관하고 주기적으로 자동 변경하므로, 작업자가 실제 비밀번호를 알지 못해도 승인된 시간 동안만 접속할 수 있습니다.</p><p>작업 중 입력한 명령어와 화면은 그대로 기록·녹화됩니다. 파일 삭제나 설정 변경처럼 위험한 명령은 아예 막거나 관리자 결재를 거치게 할 수 있어, 실수와 악의적인 작업을 모두 예방하고 사고가 나면 당시 화면을 그대로 되돌려 확인할 수 있습니다.</p></div>
+  <div class="feat"><div><b>리눅스·윈도 서버 계정 통합관리</b><p>여러 서버와 장비의 관리자 계정을 한 화면에서 등록·변경·회수합니다.</p></div><div><b>비밀번호 자동 변경·금고 보관</b><p>관리자 비밀번호를 암호화해 보관하고 주기적 또는 사용 직후 자동으로 바꿉니다.</p></div><div><b>최소 권한·시간 제한 접속</b><p>작업에 필요한 서버와 시간만 승인해 상시 관리자 권한 노출을 줄입니다.</p></div><div><b>협력업체 외부 접속 통제</b><p>외주·유지보수 인력의 접속을 사전 신청·승인 절차로 제한하고 허용된 작업만 열게 합니다.</p></div><div><b>명령어 통제</b><p>시스템 중지, 대량 삭제 같은 위험 명령어를 차단하거나 실행 전 승인을 받게 합니다.</p></div><div><b>세션 녹화·명령어 기록</b><p>SSH 명령어 이력과 윈도 원격 데스크톱 화면을 모두 기록해 감사 때 재생합니다.</p></div><div><b>다중 인증(MFA) 적용</b><p>서버 접속 전 일회용 비밀번호(OTP) 등 추가 인증을 거쳐 계정 도용을 막습니다.</p></div><div><b>인사·결재 연동</b><p>입사·부서 이동·퇴사 정보와 연결해 권한 회수 누락을 줄입니다.</p></div><div><b>감사·점검 보고서</b><p>서버별 접속 이력과 권한 변경 내역을 정리해 ISMS-P와 내부 감사에 바로 씁니다.</p></div></div>
+</div></section>
+<section class="s"><div class="wrap">
+  <span class="kicker">WHY</span>
+  <h2>왜 도입해야 하나요</h2>
+  <div class="why"><div><span class="no">01</span><b>관리자 계정 하나가 뚫리면 전체가 위험합니다</b><p>공격자는 일반 PC에 침투한 뒤 서버 관리자 계정을 노립니다. 관리자 권한을 필요한 시간에만 열어 두면 피해를 크게 줄일 수 있습니다.</p></div><div><span class="no">02</span><b>협력업체 접속은 대표적인 보안 사각지대입니다</b><p>유지보수 계정을 상시 열어 두거나 공용 비밀번호를 전달하는 관행을 없애고 모든 외부 작업을 투명하게 남깁니다.</p></div><div><span class="no">03</span><b>법이 정한 접근 권한 관리</b><p>「개인정보의 안전성 확보조치 기준」 제5조는 담당자마다 개별 계정을 부여하고 권한 부여·변경·말소 내역을 최소 3년 보관하라고 정합니다.</p></div></div>
+</div></section>
+<section class="s tint"><div class="wrap">
+  <span class="kicker">BEFORE</span>
+  <h2>도입 전에 정리해 두면 좋은 것</h2>
+  <p class="sub">상담 전에 아래 내용을 대략이라도 알려 주시면 구성과 견적을 더 빨리 드릴 수 있습니다.</p>
+  <ol class="check"><li>관리 대상 서버(리눅스·윈도·유닉스)와 네트워크·클라우드 장비 대수를 파악합니다.</li><li>서버에 접속하는 사내 관리자와 협력업체 인원수를 정리합니다.</li><li>접속 방식(SSH, 원격 데스크톱, SFTP, 웹 콘솔 등)과 기존 VPN 사용 여부를 확인합니다.</li><li>접속 기록과 녹화 영상을 얼마 동안 보관할지 정합니다.</li><li>DB 접근제어까지 함께 묶어 관리할지, 서버 영역부터 먼저 적용할지 정합니다.</li></ol>
+</div></section>
+<section class="s"><div class="wrap">
+  <span class="kicker">FAQ</span>
+  <h2>자주 묻는 질문</h2>
+  <div class="faq"><details><summary>DB 접근제어와 무엇이 다른가요?</summary><p>DB 접근제어는 데이터베이스의 테이블 조회·수정 쿼리와 민감 정보 마스킹에 초점을 두고, PAM은 리눅스·윈도 서버와 네트워크 장비의 관리자 계정·비밀번호·명령어·협력사 접속을 통합 통제합니다. 둘을 따로 두기도 하고 한 플랫폼으로 통합 구성하기도 합니다.</p></details><details><summary>서버마다 에이전트를 다 설치해야 하나요?</summary><p>대부분 서버 앞단에 게이트웨이를 두는 방식이라 서버마다 프로그램을 깔지 않아도 적용할 수 있습니다. 네트워크 경로만 정리하면 기존 서버 운영에 미치는 영향이 적습니다.</p></details><details><summary>긴급 장애가 났을 때도 매번 결재를 받아야 하나요?</summary><p>평소에는 사전 승인 절차를 따르고, 야간이나 긴급 장애 때는 즉시 접속한 뒤 사후 결재와 알림을 남기는 비상 접속 정책을 함께 설정합니다.</p></details></div>
+  <h2 style="font-size:22px;margin-top:72px">다른 취급 분야</h2>
+  <div class="chips"><a href="dlp.html">정보유출방지</a><a href="firewall.html">차세대 방화벽 · UTM</a><a href="storage.html">스토리지 · 백업</a><a href="docs.html">문서중앙화</a><a href="drm.html">문서 암호화 (DRM)</a><a href="mail.html">메일 보안 · 스팸 차단</a><a href="ai-dlp.html">생성형 AI 보안</a><a href="nac.html">네트워크 접근제어 (NAC)</a><a href="ips.html">침입탐지 · 방지 (IDS · IPS)</a><a href="waf.html">웹방화벽</a><a href="apt.html">APT 대응</a><a href="edr-mdr.html">엔드포인트 위협 탐지·대응 (EDR · MDR)</a><a href="db-access.html">DB 접근제어</a><a href="itdr.html">계정 위협 탐지·대응 (ITDR)</a><a href="siem.html">통합로그관리 · SIEM</a><a href="ssl.html">SSL 인증서 관리</a><a href="consulting.html">보안 컨설팅</a><a href="network.html">네트워크 · 스위치</a><a href="server.html">서버</a><a href="vdi.html">가상화 · VDI</a><a href="ai-server.html">AI 서버</a><a href="gen-ai.html">기업용 생성형 AI</a><a href="groupware.html">그룹웨어</a><a href="erp.html">ERP</a><a href="software.html">소프트웨어 공급 · 컨설팅</a><a href="cad.html">3D 설계 소프트웨어</a></div>
+</div></section>
+<section style="padding-top:104px"><div class="wrap">
+  <div class="cta">
+    <svg class="waves" aria-hidden="true"><use href="#mark"/></svg>
+    <div><h2>특권 계정 · 서버 접근제어 (PAM), 예산에 맞춰 제안해 드립니다</h2><p>제품 견적 · 구축 상담 · 기술지원</p><a class="tel" href="tel:07041277006">070-4127-7006</a></div>
+    <div><a class="btn btn-g" href="../contact.html?item=pam">문의하기</a></div>
+  </div>
+</div></section>
+<footer><div class="wrap">
+  <img src="../assets/logo-white.png" alt="에코프리넷">
+  <p><b>(주)에코프리넷</b> · 대표이사 김오중 · 사업자등록번호 135-86-14594</p>
+  <p>서울특별시 구로구 디지털로33길 48, 601호 (대륭포스트타워7차)</p>
+  <p>Tel 070-4127-7006 · Fax 02-851-6868 · ojkim@ecofreenet.com</p>
+  <p><a href="../privacy.html"><b>개인정보처리방침</b></a> · © 2026 EcoFreeNet. All rights reserved.</p>
+</div></footer>
+</body>
+</html>

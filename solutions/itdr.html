@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://ecofreenet.com/solutions/itdr.html">
+<title>계정 위협 탐지·대응 (ITDR) | (주)에코프리넷</title>
+<meta name="description" content="액티브 디렉터리(AD)와 관리자·서비스 계정의 인증 흐름을 실시간으로 감시해 계정 탈취, 비정상 로그인, 권한 상승, 서버 내부 비정상 접근을 탐지하고 차단합니다.">
+<meta name="theme-color" content="#03285a">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="(주)에코프리넷">
+<meta property="og:title" content="계정 위협 탐지·대응 (ITDR) | (주)에코프리넷">
+<meta property="og:description" content="액티브 디렉터리(AD)와 관리자·서비스 계정의 인증 흐름을 실시간으로 감시해 계정 탈취, 비정상 로그인, 권한 상승, 서버 내부 비정상 접근을 탐지하고 차단합니다.">
+<meta property="og:url" content="https://ecofreenet.com/solutions/itdr.html">
+<meta property="og:image" content="https://ecofreenet.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "계정 위협 탐지·대응 (ITDR)", "description": "액티브 디렉터리(AD)와 관리자·서비스 계정의 인증 흐름을 실시간으로 감시해 계정 탈취, 비정상 로그인, 권한 상승, 서버 내부 비정상 접근을 탐지하고 차단합니다.", "url": "https://ecofreenet.com/solutions/itdr.html", "provider": {"@type": "Organization", "name": "(주)에코프리넷", "url": "https://ecofreenet.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "특권 계정 관리(PAM)와 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "PAM은 관리자와 협력업체가 서버에 접속하는 창구와 비밀번호·명령어를 통제하는 데 초점을 둡니다. ITDR은 AD를 비롯한 전체 계정의 인증 흐름을 지켜보며 탈취·권한 상승·서비스 계정 악용 같은 계정 기반 공격 자체를 실시간 탐지하고 차단합니다. 둘을 함께 두면 계정 보안의 빈틈이 크게 줄어듭니다."}}, {"@type": "Question", "name": "모든 서버와 PC에 에이전트를 설치해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "인증 요청이 모이는 액티브 디렉터리(AD) 등 인증 인프라와 연동하는 방식이 많아, 개별 PC나 업무 서버마다 에이전트를 깔지 않고도 빠르게 적용할 수 있습니다."}}, {"@type": "Question", "name": "직원이 일할 때마다 매번 추가 인증을 해야 해서 불편하지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "모든 접속에 무조건 인증을 요구하지 않고, 관리자 권한 접근이나 평소와 다른 비정상 접속처럼 위험도가 높은 상황에만 선별적으로 추가 인증을 거는 방식으로 운영합니다."}}]}]}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../"><img src="../assets/logo-color.png" alt="에코프리넷" height="34"></a>
+  <nav><a href="../#core">솔루션</a><a href="../#all">취급 분야</a><a href="../#process">도입 절차</a><a href="../contact.html">문의하기</a></nav>
+  <a class="hbtn" href="../contact.html">도입 문의</a>
+</div></header>
+<!-- 로고 심볼(물결 띠 3줄 + 초록 반원)을 크게 키운 장식 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="wv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5fd0ff"/><stop offset="1" stop-color="#1e7be0"/></linearGradient>
+    <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9be86f"/><stop offset="1" stop-color="#3fa823"/></linearGradient>
+    <clipPath id="ball"><circle cx="300" cy="300" r="290"/></clipPath>
+    <symbol id="mark" viewBox="0 0 600 600">
+      <g clip-path="url(#ball)">
+        <path d="M-20 205 Q300 -40 620 205 L620 150 Q300 -95 -20 150Z" fill="url(#wv)"/>
+        <path d="M-20 330 Q300 85 620 330 L620 255 Q300 10 -20 255Z" fill="url(#wv)"/>
+        <path d="M-20 455 Q300 210 620 455 L620 380 Q300 135 -20 380Z" fill="url(#wv)"/>
+        <path d="M40 600 Q300 330 560 600Z" fill="url(#gr)"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<section class="phero">
+  <svg class="waves" aria-hidden="true"><use href="#mark"/></svg>
+  <div class="wrap">
+    <div class="crumb"><a href="../">홈</a> › <a href="../#all">취급 분야</a> › 계정 위협 탐지·대응 (ITDR)</div>
+    <span class="tag"><i></i>ITDR · Identity Threat Detection &amp; Response</span>
+    <h1>계정 위협 탐지·대응 (ITDR)</h1>
+    <p class="lead">액티브 디렉터리(AD)와 관리자·서비스 계정의 인증 흐름을 실시간으로 감시해 계정 탈취, 비정상 로그인, 권한 상승, 서버 내부 비정상 접근을 탐지하고 차단합니다.</p>
+    <div class="btns"><a class="btn btn-g" href="../contact.html?item=itdr">이 분야 문의하기</a><a class="btn btn-o" href="tel:07041277006">전화 070-4127-7006</a></div>
+  </div>
+</section>
+<section class="s"><div class="wrap">
+  <span class="kicker">CHECK</span>
+  <h2>이런 고민이 있다면</h2>
+  <ul class="pains"><li>액티브 디렉터리(AD)나 사내 관리자 계정이 탈취돼도 정상 로그인처럼 보여 알아채기 어렵습니다</li><li>해커가 훔친 계정으로 내부 서버를 옮겨 다니며 권한을 높여도 막을 장치가 없습니다</li><li>오래된 서버나 스크립트·커맨드라인(PowerShell·SSH 등) 접속에는 다중 인증(MFA)을 붙이기 어렵습니다</li><li>시스템 연동용 서비스 계정이 원래 용도와 다른 서버에 접속해도 감지하지 못합니다</li></ul>
+</div></section>
+<section class="s tint"><div class="wrap">
+  <span class="kicker">WHAT</span>
+  <h2>계정 위협 탐지·대응(ITDR)이란</h2>
+  <div class="prose"><p>최근 해킹과 랜섬웨어 사고의 상당수는 시스템을 부수고 들어오기보다, 훔친 정상 계정으로 조용히 로그인해 내부를 장악하는 방식으로 진행됩니다. ITDR(계정 위협 탐지·대응)은 액티브 디렉터리(AD)와 사내 인증 인프라를 통과하는 모든 인증 요청을 실시간으로 분석해 계정 기반 공격을 찾아내고 막는 보안 시스템입니다.</p><p>누가 어느 기기에서 어떤 서버로 로그인하려는지 평소 패턴과 견주어, 비밀번호 대입, 인증 토큰 탈취(Pass-the-Hash 등), 비정상 시간·위치 접속, 권한 상승 시도를 즉시 가려냅니다. 이상한 접근으로 판단되면 접속을 바로 차단하거나 추가 다중 인증(MFA)을 요구해 공격자의 움직임을 멈춥니다.</p><p>특히 웹 화면이 아닌 서버 내부 명령줄, 원격 관리 도구, 파일 공유, 오래된 업무 서버처럼 기존 방식으로 다중 인증을 적용하기 어려웠던 구간과 서비스 계정까지 보호할 수 있다는 점이 큰 강점입니다.</p></div>
+  <div class="feat"><div><b>AD·인증 인프라 보호</b><p>액티브 디렉터리(AD)와 클라우드 계정 디렉터리의 모든 인증 요청을 실시간으로 감시합니다.</p></div><div><b>계정 탈취·비정상 로그인 탐지</b><p>평소와 다른 접속 패턴, 비밀번호 분사(스프레이), 자격 증명 도용 시도를 바로 찾습니다.</p></div><div><b>권한 상승·내부 이동 차단</b><p>탈취한 일반 계정으로 관리자 권한을 얻거나 다른 서버로 옮겨 가는(측면 이동) 행위를 막습니다.</p></div><div><b>서버 내부 계정 비정상 접근 차단</b><p>시스템 간 연동에 쓰는 서비스 계정이 정해진 서버와 용도 밖으로 접근하지 못하게 통제합니다.</p></div><div><b>레거시·커맨드라인 다중 인증(MFA)</b><p>원격 데스크톱, PowerShell, 파일 공유, 구형 서버처럼 기존에 MFA를 못 붙이던 구간에도 추가 인증을 적용합니다.</p></div><div><b>위험 기반 적응형 인증</b><p>평소와 같은 정상 접속은 그대로 통과시키고 위험 징후가 보일 때만 추가 인증이나 차단을 걸어 불편을 줄입니다.</p></div><div><b>취약 계정·권한 상태 진단</b><p>비밀번호가 약하거나 과도한 권한을 가진 방치 계정, 공격에 노출된 설정을 미리 찾아 정리합니다.</p></div><div><b>실시간 경보·SIEM 연계</b><p>계정 위협 탐지 내역을 통합로그(SIEM)나 관제 시스템으로 보내 빠르게 합동 대응합니다.</p></div><div><b>인증 감사 기록</b><p>누가 언제 어떤 방식으로 인증을 시도하고 차단됐는지 남겨 보안 사고 조사에 씁니다.</p></div></div>
+</div></section>
+<section class="s"><div class="wrap">
+  <span class="kicker">WHY</span>
+  <h2>왜 도입해야 하나요</h2>
+  <div class="why"><div><span class="no">01</span><b>계정이 뚫리면 방화벽과 백신도 우회됩니다</b><p>공격자가 정상 관리자 계정과 비밀번호를 손에 넣으면 경계 보안 장비 입장에서는 정상 직원의 접속으로 보입니다. 인증 단계 자체를 지켜야 하는 이유입니다.</p></div><div><span class="no">02</span><b>랜섬웨어의 전사 확산을 끊습니다</b><p>랜섬웨어는 보통 PC 한 대에서 시작해 AD 관리자 계정을 탈취한 뒤 회사 전체 서버로 퍼집니다. 계정 탈취와 측면 이동을 막으면 전사 마비를 예방할 수 있습니다.</p></div><div><span class="no">03</span><b>기존 서버를 고치지 않고 보호합니다</b><p>인증 서버와 연계해 동작하므로 업무 프로그램 소스나 오래된 서버를 수정하지 않고도 계정 보호 수준을 높일 수 있습니다.</p></div></div>
+</div></section>
+<section class="s tint"><div class="wrap">
+  <span class="kicker">BEFORE</span>
+  <h2>도입 전에 정리해 두면 좋은 것</h2>
+  <p class="sub">상담 전에 아래 내용을 대략이라도 알려 주시면 구성과 견적을 더 빨리 드릴 수 있습니다.</p>
+  <ol class="check"><li>사내에서 액티브 디렉터리(AD)나 클라우드 계정 디렉터리를 운영 중인지 확인합니다.</li><li>전체 사용자 계정 수와 관리자·서비스 계정 수를 대략 파악합니다.</li><li>현재 다중 인증(MFA)을 쓰고 있는지, 보호하지 못한 서버나 원격 접속 구간이 어디인지 정리합니다.</li><li>처음에는 탐지·현황 파악부터 시작해 단계적으로 차단과 추가 인증을 적용할 계획을 세웁니다.</li><li>운영 중인 PAM, EDR, SIEM과 연계할 필요가 있는지 확인합니다.</li></ol>
+</div></section>
+<section class="s"><div class="wrap">
+  <span class="kicker">FAQ</span>
+  <h2>자주 묻는 질문</h2>
+  <div class="faq"><details><summary>특권 계정 관리(PAM)와 무엇이 다른가요?</summary><p>PAM은 관리자와 협력업체가 서버에 접속하는 창구와 비밀번호·명령어를 통제하는 데 초점을 둡니다. ITDR은 AD를 비롯한 전체 계정의 인증 흐름을 지켜보며 탈취·권한 상승·서비스 계정 악용 같은 계정 기반 공격 자체를 실시간 탐지하고 차단합니다. 둘을 함께 두면 계정 보안의 빈틈이 크게 줄어듭니다.</p></details><details><summary>모든 서버와 PC에 에이전트를 설치해야 하나요?</summary><p>인증 요청이 모이는 액티브 디렉터리(AD) 등 인증 인프라와 연동하는 방식이 많아, 개별 PC나 업무 서버마다 에이전트를 깔지 않고도 빠르게 적용할 수 있습니다.</p></details><details><summary>직원이 일할 때마다 매번 추가 인증을 해야 해서 불편하지 않나요?</summary><p>모든 접속에 무조건 인증을 요구하지 않고, 관리자 권한 접근이나 평소와 다른 비정상 접속처럼 위험도가 높은 상황에만 선별적으로 추가 인증을 거는 방식으로 운영합니다.</p></details></div>
+  <h2 style="font-size:22px;margin-top:72px">다른 취급 분야</h2>
+  <div class="chips"><a href="dlp.html">정보유출방지</a><a href="firewall.html">차세대 방화벽 · UTM</a><a href="storage.html">스토리지 · 백업</a><a href="docs.html">문서중앙화</a><a href="drm.html">문서 암호화 (DRM)</a><a href="mail.html">메일 보안 · 스팸 차단</a><a href="ai-dlp.html">생성형 AI 보안</a><a href="nac.html">네트워크 접근제어 (NAC)</a><a href="ips.html">침입탐지 · 방지 (IDS · IPS)</a><a href="waf.html">웹방화벽</a><a href="apt.html">APT 대응</a><a href="edr-mdr.html">엔드포인트 위협 탐지·대응 (EDR · MDR)</a><a href="db-access.html">DB 접근제어</a><a href="pam.html">특권 계정 · 서버 접근제어 (PAM)</a><a href="siem.html">통합로그관리 · SIEM</a><a href="ssl.html">SSL 인증서 관리</a><a href="consulting.html">보안 컨설팅</a><a href="network.html">네트워크 · 스위치</a><a href="server.html">서버</a><a href="vdi.html">가상화 · VDI</a><a href="ai-server.html">AI 서버</a><a href="gen-ai.html">기업용 생성형 AI</a><a href="groupware.html">그룹웨어</a><a href="erp.html">ERP</a><a href="software.html">소프트웨어 공급 · 컨설팅</a><a href="cad.html">3D 설계 소프트웨어</a></div>
+</div></section>
+<section style="padding-top:104px"><div class="wrap">
+  <div class="cta">
+    <svg class="waves" aria-hidden="true"><use href="#mark"/></svg>
+    <div><h2>계정 위협 탐지·대응 (ITDR), 예산에 맞춰 제안해 드립니다</h2><p>제품 견적 · 구축 상담 · 기술지원</p><a class="tel" href="tel:07041277006">070-4127-7006</a></div>
+    <div><a class="btn btn-g" href="../contact.html?item=itdr">문의하기</a></div>
+  </div>
+</div></section>
+<footer><div class="wrap">
+  <img src="../assets/logo-white.png" alt="에코프리넷">
+  <p><b>(주)에코프리넷</b> · 대표이사 김오중 · 사업자등록번호 135-86-14594</p>
+  <p>서울특별시 구로구 디지털로33길 48, 601호 (대륭포스트타워7차)</p>
+  <p>Tel 070-4127-7006 · Fax 02-851-6868 · ojkim@ecofreenet.com</p>
+  <p><a href="../privacy.html"><b>개인정보처리방침</b></a> · © 2026 EcoFreeNet. All rights reserved.</p>
+</div></footer>
+</body>
+</html>

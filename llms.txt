@@ -16,9 +16,14 @@
 - 메일 보안 · 스팸 차단: https://ecofreenet.com/solutions/mail.html — 스팸·악성메일 차단 · 발신 통제
 - 생성형 AI 보안: https://ecofreenet.com/solutions/ai-dlp.html — AI 입력 내용 검사 · 사용 기록
 - 네트워크 접근제어 (NAC): https://ecofreenet.com/solutions/nac.html — 허가한 기기만 접속 · IP 관리
-- 침입방지시스템 (IPS): https://ecofreenet.com/solutions/ips.html — 실시간 공격 탐지 · 차단
+- 침입탐지 · 방지 (IDS · IPS): https://ecofreenet.com/solutions/ips.html — 외부 침입 탐지 · 실시간 공격 차단
 - 웹방화벽: https://ecofreenet.com/solutions/waf.html — 홈페이지·API 공격 차단
+- APT 대응: https://ecofreenet.com/solutions/apt.html — 지능형 표적 공격 · 신종 악성코드 탐지
+- 엔드포인트 위협 탐지·대응 (EDR · MDR): https://ecofreenet.com/solutions/edr-mdr.html — PC·서버 위협 실시간 감시 · 격리 · 관제
 - DB 접근제어: https://ecofreenet.com/solutions/db-access.html — DB·서버 접속 통제 · 접속기록
+- 특권 계정 · 서버 접근제어 (PAM): https://ecofreenet.com/solutions/pam.html — 서버·관리자 계정 통합관리 · 협력사 접속 통제
+- 계정 위협 탐지·대응 (ITDR): https://ecofreenet.com/solutions/itdr.html — AD·관리자 계정 탈취 탐지 · 비정상 접근 차단
+- 통합로그관리 · SIEM: https://ecofreenet.com/solutions/siem.html — 통합로그 수집·보관 · 이상 징후 분석 · 감사 대응
 - SSL 인증서 관리: https://ecofreenet.com/solutions/ssl.html — 인증서 발급 · 자동 갱신
 - 보안 컨설팅: https://ecofreenet.com/solutions/consulting.html — 인증 준비 · 취약점 진단 · 모의해킹
 - 네트워크 · 스위치: https://ecofreenet.com/solutions/network.html — 스위치 · 라우터 · 무선랜

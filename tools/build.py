@@ -56,7 +56,10 @@ BANNED = ["소만사", "피앤피시큐어", "엠클라우독", "cloudoc", "DBSA
           "트러스트넷", "trussnet", "포티넷", "Fortinet", "포티게이트", "FortiGate", "시스코",
           "윈스테크넷", "SNIPER", "스나이퍼", "펜타시큐리티", "WAPPLES", "와플",
           "나인시큐리티", "에이쓰리", "한국기업보안", "유서트", "ucert", "UCLM",
-          "마인드로직", "Mindlogic", "팩트챗", "웨어밸리", "Chakra", "샤크라"]
+          "마인드로직", "Mindlogic", "팩트챗", "웨어밸리", "Chakra", "샤크라",
+          # 2026-12-09 추가 검토 제품(ITDR·PAM·SIEM) 제조사·유통사·제품명
+          "한매에스티", "한맥에스티", "실버포트", "Silverfort",
+          "엔시큐어", "eNgenIM", "이글루", "IGLOO", "SPiDER"]
 
 
 def esc(s: str) -> str:
