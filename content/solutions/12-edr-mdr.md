@@ -3,6 +3,8 @@ slug: edr-mdr
 name: 엔드포인트 위협 탐지·대응 (EDR · MDR)
 en: EDR · MDR · Endpoint Detection & Response
 core: no
+accent: blue
+badge: 실시간 관제
 card: PC·서버 위협 실시간 감시 · 격리 · 관제
 what_title: EDR·MDR이란
 lead: PC와 서버에서 일어나는 의심스러운 활동을 실시간으로 감시해 랜섬웨어·악성코드를 탐지하고, 감염 단말 격리부터 24시간 전문 관제 연계까지 대응합니다.

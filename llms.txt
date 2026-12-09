@@ -35,6 +35,7 @@
 - ERP: https://ecofreenet.com/solutions/erp.html — 회계 · 영업 · 재고 통합
 - 소프트웨어 공급 · 컨설팅: https://ecofreenet.com/solutions/software.html — 정품 라이선스 견적 · 자산 관리
 - 3D 설계 소프트웨어: https://ecofreenet.com/solutions/cad.html — 3D 설계 · 도면 · 협업
+- 기업 홈페이지 · 업무 시스템 개발: https://ecofreenet.com/solutions/web-dev.html — 사이트 리뉴얼·유지보수 · 맞춤 업무 시스템
 
 ## 연락처
 - 상호: (주)에코프리넷 · 사업자등록번호 135-86-14594

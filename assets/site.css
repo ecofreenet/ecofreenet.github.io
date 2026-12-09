@@ -62,10 +62,35 @@ h2{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.03em;line-height:1.22;margi
 
 /* all */
 .all{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px;display:flex;gap:14px;align-items:flex-start;transition:.15s}
-.mini:hover{border-color:var(--sky)}
+.mini{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px;display:flex;gap:14px;align-items:flex-start;transition:.18s}
+.mini:hover{border-color:var(--sky);transform:translateY(-2px);box-shadow:0 14px 28px -20px rgba(3,40,90,.38)}
 .mini .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:8px;background:var(--wave)}
 .mini b{display:block;font-size:16px;color:var(--navy)}.mini span{font-size:14px;color:var(--muted)}
+.mini .badge{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;line-height:1;padding:4px 9px;border-radius:99px;margin-bottom:8px;letter-spacing:-.01em}
+
+/* all - 포인트 카드 (블루 / 그린) */
+.mini.hl-b{background:linear-gradient(145deg,#fff 48%,#eaf4ff 100%);border-color:#bdd8f5}
+.mini.hl-b::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--wave)}
+.mini.hl-b .badge{background:rgba(30,123,224,.12);color:var(--blue-ink)}
+.mini.hl-b:hover{border-color:var(--blue)}
+
+.mini.hl-g{background:linear-gradient(145deg,#fff 48%,#edf9e8 100%);border-color:#bfe3b2}
+.mini.hl-g::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#7ee05c,var(--green-d))}
+.mini.hl-g .dot{background:linear-gradient(135deg,#7ee05c,var(--green-d))}
+.mini.hl-g .badge{background:rgba(92,201,58,.16);color:#2a7d16}
+.mini.hl-g:hover{border-color:var(--green)}
+
+/* all - 신규 개발 분야 와이드 포인트 카드 */
+.mini.hl-wide{grid-column:1/-1;background:linear-gradient(105deg,var(--navy) 0%,#063777 65%,#0a498f 100%);border-color:transparent;padding:28px 32px;align-items:center;justify-content:space-between;gap:24px;color:#fff}
+.mini.hl-wide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--sky),var(--green))}
+.mini.hl-wide .wide-main{display:flex;flex-direction:column;gap:6px}
+.mini.hl-wide .badge{align-self:flex-start;margin-bottom:2px;background:rgba(92,201,58,.2);border:1px solid rgba(155,232,111,.45);color:#c8f7b6}
+.mini.hl-wide b{font-size:20px;color:#fff;letter-spacing:-.02em}
+.mini.hl-wide .wide-main span{font-size:15px;color:#c3d3ea}
+.mini.hl-wide .go{flex:none;background:var(--green);color:#06210a;font-weight:700;font-size:14.5px;padding:11px 20px;border-radius:99px;transition:.15s}
+.mini.hl-wide:hover{transform:translateY(-3px);box-shadow:0 22px 42px -24px rgba(3,40,90,.65);border-color:rgba(54,184,245,.55)}
+.mini.hl-wide:hover b{color:#fff}
+.mini.hl-wide:hover .go{background:#74db52}
 
 /* process */
 .proc{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
@@ -95,7 +120,7 @@ footer img{height:30px;width:auto;display:block;margin-bottom:20px}
 footer b{color:#fff}footer p{margin:4px 0}
 
 @media(max-width:1000px){nav{display:none}.core{grid-template-columns:1fr}.all{grid-template-columns:1fr 1fr}.proc{grid-template-columns:1fr 1fr}.proc::before{display:none}.waves{opacity:.35}}
-@media(max-width:560px){.all{grid-template-columns:1fr}.proc{grid-template-columns:1fr}.hero{padding:72px 0 80px}.hero-stats b{font-size:24px}section.s{padding:72px 0}.cta{padding:40px 28px}.logo img{height:28px}.hbtn{padding:9px 14px}}
+@media(max-width:560px){.all{grid-template-columns:1fr}.mini.hl-wide{flex-direction:column;align-items:flex-start;padding:24px 22px}.proc{grid-template-columns:1fr}.hero{padding:72px 0 80px}.hero-stats b{font-size:24px}section.s{padding:72px 0}.cta{padding:40px 28px}.logo img{height:28px}.hbtn{padding:9px 14px}}
 
 /* 카드 링크 */
 .cc .more{display:inline-block;margin-top:18px;font-weight:700;font-size:14px;color:var(--blue)}

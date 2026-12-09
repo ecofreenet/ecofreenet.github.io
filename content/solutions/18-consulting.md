@@ -3,6 +3,8 @@ slug: consulting
 name: 보안 컨설팅
 en: Security Consulting · ISMS-P
 core: no
+accent: green
+badge: 인증 · 진단
 card: 인증 준비 · 취약점 진단 · 모의해킹
 what_title: 보안 컨설팅이란
 lead: 회사의 보안 수준을 진단하고, ISMS-P 같은 인증 준비부터 취약점 진단·모의해킹·모의훈련까지 필요한 일을 함께 정리합니다.

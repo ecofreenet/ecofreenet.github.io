@@ -302,8 +302,24 @@ def core_cards(items: list[dict]) -> str:
 
 
 def all_cards(items: list[dict]) -> str:
-    cards = [f'    <a class="mini" href="solutions/{d["slug"]}.html"><i class="dot"></i><div><b>{esc(d["name"])}</b>'
-             f'<span>{esc(d["card"])}</span></div></a>' for d in items if not d["core"]]
+    cards = []
+    for d in items:
+        if d["core"]:
+            continue
+        badge = f'<em class="badge">{esc(d["badge"])}</em>' if d.get("badge") else ""
+        if d.get("accent") == "wide":
+            desc = d.get("wide_desc") or d["card"]
+            cards.append(
+                f'    <a class="mini hl-wide" href="solutions/{d["slug"]}.html">'
+                f'<div class="wide-main">{badge}<b>{esc(d["name"])}</b><span>{esc(desc)}</span></div>'
+                f'<span class="go">자세히 보기 →</span></a>'
+            )
+        else:
+            cls = {"blue": "mini hl-b", "green": "mini hl-g"}.get(d.get("accent", ""), "mini")
+            cards.append(
+                f'    <a class="{cls}" href="solutions/{d["slug"]}.html"><i class="dot"></i><div>{badge}'
+                f'<b>{esc(d["name"])}</b><span>{esc(d["card"])}</span></div></a>'
+            )
     return '  <div class="all">\n' + "\n".join(cards) + "\n  </div>\n"
 
 

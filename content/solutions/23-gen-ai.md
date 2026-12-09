@@ -3,6 +3,8 @@ slug: gen-ai
 name: 기업용 생성형 AI
 en: Enterprise Generative AI
 core: no
+accent: green
+badge: AI 도입
 card: 업무용 AI 플랫폼 · AI 상담원
 what_title: 기업용 생성형 AI란
 lead: 여러 생성형 AI 모델을 회사 계정 하나로 쓰게 하고, 사내 자료 연결과 AI 상담원까지 업무에 맞게 도입합니다.

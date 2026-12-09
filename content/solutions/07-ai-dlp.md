@@ -3,6 +3,8 @@ slug: ai-dlp
 name: 생성형 AI 보안
 en: AI DLP · Prompt Security
 core: no
+accent: green
+badge: 최신 수요
 card: AI 입력 내용 검사 · 사용 기록
 what_title: 생성형 AI 보안이란
 lead: 직원이 생성형 AI에 입력하는 질문과 올리는 파일을 살펴 개인정보와 기밀이 회사 밖으로 나가지 않게 막고, 사용 기록을 남깁니다.

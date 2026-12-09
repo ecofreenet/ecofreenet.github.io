@@ -3,6 +3,8 @@ slug: docs
 name: 문서중앙화
 en: Document Centralization
 core: no
+accent: blue
+badge: 많이 찾는
 card: 문서 한곳 보관 · 권한 관리
 what_title: 문서중앙화란
 lead: 직원 PC마다 흩어진 업무 문서를 회사 저장소 한곳에 모으고, 권한에 따라 열람하게 하며 기록을 남깁니다.
