@@ -2,6 +2,20 @@
  "items": [
   {
    "source": "보안뉴스",
+   "title": "한컴위드, 홈페이지·이메일 백업 서버 해킹... 개인정보 2만6000여건 유출",
+   "url": "https://www.boannews.com/news/articleView.html?idxno=148112",
+   "date": "2026-12-19",
+   "added": "2026-12-20T10:03:28+09:00"
+  },
+  {
+   "source": "지디넷코리아",
+   "title": "휴네시온, AI 파운데이션 기반 의료 네트워크 위협탐지 플랫폼 공동 개발",
+   "url": "https://zdnet.co.kr/view/?no=20261219220316",
+   "date": "2026-12-19",
+   "added": "2026-12-20T10:03:28+09:00"
+  },
+  {
+   "source": "보안뉴스",
    "title": "동성제약, 개인정보 유출... 랜섬웨어 감염 조사하다 8개월 전 유출도 확인",
    "url": "https://www.boannews.com/news/articleView.html?idxno=148110",
    "date": "2026-12-19",
