@@ -2,6 +2,20 @@
  "items": [
   {
    "source": "보안뉴스",
+   "title": "네이버클라우드 공공기관용 서비스 해킹... 일부 고객사 관리자 정보 유출",
+   "url": "https://www.boannews.com/news/articleView.html?idxno=148245",
+   "date": "2026-12-25",
+   "added": "2026-12-26T00:41:47+09:00"
+  },
+  {
+   "source": "지디넷코리아",
+   "title": "관세청, 여행자 세관신고 웹 해킹…86만명 개인정보 유출",
+   "url": "https://zdnet.co.kr/view/?no=20261225215652",
+   "date": "2026-12-25",
+   "added": "2026-12-26T00:41:47+09:00"
+  },
+  {
+   "source": "보안뉴스",
    "title": "랜섬웨어 ‘건라’, 커리어넷 내부 데이터 공개... 개인 회원 정보 포함",
    "url": "https://www.boannews.com/news/articleView.html?idxno=148240",
    "date": "2026-12-24",
