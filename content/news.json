@@ -1,6 +1,20 @@
 {
  "items": [
   {
+   "source": "보안뉴스",
+   "title": "연세대, 해킹 정황 있더니 결국 개인정보 유출... 2달 새 또 유출사고",
+   "url": "https://www.boannews.com/news/articleView.html?idxno=148254",
+   "date": "2026-12-27",
+   "added": "2026-12-28T00:17:55+09:00"
+  },
+  {
+   "source": "지디넷코리아",
+   "title": "토스 '2차 해킹' 피해…임직원·제휴사 4507명 개인정보 유출",
+   "url": "https://zdnet.co.kr/view/?no=20261227204816",
+   "date": "2026-12-27",
+   "added": "2026-12-28T00:17:55+09:00"
+  },
+  {
    "source": "지디넷코리아",
    "title": "일 정부, 들끓는 해킹에 '사이버보안 긴급대책' 발표",
    "url": "https://zdnet.co.kr/view/?no=20261227111518",
